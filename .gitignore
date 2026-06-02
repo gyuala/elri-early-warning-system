@@ -1,0 +1,41 @@
+# 환경변수
+.env
+.env.*
+
+# 데이터 파일 (용량 크고 민감)
+data/raw/
+data/clean/
+data/mart/
+*.csv
+*.xlsx
+
+# 디버그 덤프
+debug_*.html
+debug_*.txt
+debug_resp_*.json
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+
+# 가상환경
+elri-env/
+venv/
+.venv/
+env/
+
+# macOS
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# 빌드 / 배포
+dist/
+build/
+*.egg-info/
