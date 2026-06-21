@@ -1,7 +1,7 @@
 """
 ELRI Sentinel — UN Comtrade HS6404 수입 데이터 수집기
 API    : UN Comtrade API v1  (https://comtradeapi.un.org)
-수집   : Korea·US·Japan·Germany ← China × HS6404 × 2021~2026
+수집   : Korea·USA·Japan·Germany·Australia·UK·France ← China × HS6404 × 2021~2026
 출력   : data/raw/comtrade_hs6404.csv
 
 사전 설치:
@@ -39,11 +39,16 @@ if not API_KEY:
 BASE_URL = "https://comtradeapi.un.org/data/v1/get/C/A/HS"
 
 # 보고국 (Reporter)  →  UN M49 코드
+# Japan·Germany는 데이터 품질 이슈(Japan: 2023년 수량 5.5배 급증, Germany: 수량 거의 0)로
+# 기존 수집 데이터 신뢰 불가 → 재수집 후 품질 확인 필요
 REPORTERS: dict[str, int] = {
-    "Korea":   410,
-    "USA":     842,
-    "Japan":   392,
-    "Germany": 276,
+    "Korea":     410,
+    "USA":       842,
+    "Japan":     392,   # 품질 확인 필요: 2023년 수량 이상 급증
+    "Germany":   276,   # 품질 확인 필요: 수량 거의 0, 단가 불안정
+    "Australia": 36,    # 신규: 아시아태평양, 중국 플랫폼 침투율 유사
+    "UK":        826,   # 신규: 브렉시트 이후 독립 통관 체계
+    "France":    251,   # 신규: EU 패션 소비 대국
 }
 
 PARTNER_CODE = 156        # 중국
@@ -51,7 +56,7 @@ HS_CODE      = "6404"
 START_YEAR   = 2021
 END_YEAR     = 2026
 FLOW_CODE    = "M"        # M=수입(Import)
-OUTPUT_PATH  = Path("data/raw/comtrade_hs6404.csv")
+OUTPUT_PATH  = Path(__file__).parent.parent / "data" / "raw" / "comtrade_hs6404.csv"
 
 # API 호출 제한 (무료 계정: 100 calls/day, 1 call/sec)
 CALL_INTERVAL = 1.2       # 초당 1콜 제한 + 여유
