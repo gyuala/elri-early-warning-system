@@ -145,13 +145,13 @@ def prepare_variables(df: pd.DataFrame) -> pd.DataFrame:
 
     # ── V5. global_price_gap: 글로벌 단가 격차 ───────────
     # 원천: (kor_unit_price_yr - cus_unit_price_kg) / kor_unit_price_yr
-    # 정책 해석: 한국 연간 단가 대비 실제 수입단가 괴리율
-    # 괴리가 클수록 신고단가 저가 의심
+    # 정책 해석: 중국→한국 수출 단가(미러통계) 대비 관세청 신고 단가 괴리율
+    # 단위: 양쪽 모두 USD/kg → 직접 비교 가능
+    # 괴리가 클수록(관세청 단가 < 미러통계 단가) 저가신고 의심
     kor_yr = df["kor_unit_price_yr"].fillna(df["kor_unit_price_yr"].median())
     cus_kg = df["cus_unit_price_kg"].fillna(df["cus_unit_price_kg"].median())
 
-    # 단위 정규화: kor=USD/쌍, cus=USD/kg → 비율 기반 괴리
-    # 한국 연간단가 대비 관세청 월단가 상대 괴리
+    # (미러통계 연간단가 - 관세청 월단가) / 미러통계 연간단가
     gap_ratio = (kor_yr - cus_kg) / kor_yr
     out["v5_global_price_gap"] = gap_ratio.clip(lower=0)   # 괴리 양수만 위험
     log.info("V5 global_price_gap: %.4f ~ %.4f", out["v5_global_price_gap"].min(), out["v5_global_price_gap"].max())

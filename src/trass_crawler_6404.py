@@ -61,7 +61,7 @@ PAYLOAD_YEARLY = {
     "COL_NAME":     "",
     "EXCEL_LOG":    "",
     "MENU_CODE":    "THE00502",
-    "MAX_YEAR_MON": "202604",
+    "MAX_YEAR_MON": "202605",
     "page":         "1",
     "S0010001":     "I",       # I=수입
     "HSK_UNIT":     "4",
@@ -81,7 +81,7 @@ PAYLOAD_COUNTRY = {
     "COL_NAME":     "",
     "EXCEL_LOG":    "",
     "MENU_CODE":    "THE00503",
-    "MAX_YEAR_MON": "202604",
+    "MAX_YEAR_MON": "202605",
     "page":         "1",
     "S0010001":     "I",       # I=수입
     "HSCD_UNIT":    "4",       # ※ THE00503은 HSCD_UNIT (THE00502는 HSK_UNIT)
@@ -101,7 +101,7 @@ PAYLOAD_MONTHLY_BASE = {
     "COL_NAME":     "",
     "EXCEL_LOG":    "",
     "MENU_CODE":    "THE00501",
-    "MAX_YEAR_MON": "202604",
+    "MAX_YEAR_MON": "202605",
     "page":         "1",
     "S0010001":     "I",       # I=수입
     "S0010002":     "H",       # H=품목별

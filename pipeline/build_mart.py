@@ -12,7 +12,7 @@ pipeline/build_mart.py — ELRI Feature Mart 구축
   ② customs_agg     (year_month 기준 1:1)  → 중국발 수입 월별 단가·중량·금액
   ③ trass_country_CN(year 기준 M:1)        → 중국 비중·순위 (연도별 브로드캐스트)
   ④ trass_yearly    (year 기준 M:1)        → HS6404 연간 전자상거래 집계
-  ⑤ comtrade_Korea  (year 기준 M:1)        → 한국←중국 연간 수입 단가
+  ⑤ comtrade_Korea  (year 기준 M:1)        → 중국→한국 연간 수출 단가 (미러통계, USD/kg)
 
 파생변수 (ELRI 핵심 피처)
   - unit_price_zscore_3m   : 3개월 롤링 Z-score (단가 이상징후)
@@ -127,14 +127,14 @@ def prep_yearly(df: pd.DataFrame) -> pd.DataFrame:
     })
 
 
-# ── ⑤ Comtrade 한국 단가 (연도별) ────────────────────────
+# ── ⑤ Comtrade 한국 단가 (연도별, 미러통계 USD/kg) ──────
 def prep_comtrade_korea(df: pd.DataFrame) -> pd.DataFrame:
     kor = df[df["reporter"] == "Korea"][[
-        "year", "trade_value", "quantity", "unit_price",
+        "year", "trade_value", "quantity_kg", "unit_price",
     ]].rename(columns={
-        "trade_value": "kor_import_value",
-        "quantity":    "kor_import_qty",
-        "unit_price":  "kor_unit_price_yr",
+        "trade_value":  "kor_import_value",
+        "quantity_kg":  "kor_import_qty",
+        "unit_price":   "kor_unit_price_yr",   # USD/kg (미러통계)
     })
     return kor
 
@@ -226,10 +226,10 @@ MART_COLS = [
     "hs6404_ecom_cnt_ratio_yr", # FLOAT
     "hs6404_tot_amt_yr",        # BIGINT  HS6404 전체 수입금액(연간)
 
-    # ── Comtrade 한국 수입 (연간 브로드캐스트) ────────────
-    "kor_import_value",         # FLOAT   한국 수입금액(USD)
-    "kor_import_qty",           # FLOAT   수입수량(쌍)
-    "kor_unit_price_yr",        # FLOAT   연간 단가(USD/쌍)
+    # ── Comtrade 미러통계 (중국→한국, 연간 브로드캐스트) ───
+    "kor_import_value",         # FLOAT   중국 수출금액(USD)
+    "kor_import_qty",           # FLOAT   중량(kg)
+    "kor_unit_price_yr",        # FLOAT   연간 단가(USD/kg, 미러통계)
 
     # ── 파생 피처 (ELRI 이상징후 핵심) ───────────────────
     "unit_price_ma3",           # FLOAT   3개월 이동평균 단가
